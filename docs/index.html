@@ -327,7 +327,7 @@ sudo bash deploy/setup.sh</pre>
       <div class="secure">
         <div class="card"><h3>No runtime CDNs</h3><p>All JS, CSS and images are served locally by the VM. No analytics, no external fonts, no AI services.</p></div>
         <div class="card"><h3>Secrets on the server</h3><p>DB credentials, JWT secret and the optional Git token live only in a root-owned environment file on the VM, outside the web root.</p></div>
-        <div class="card"><h3>Scoped update token</h3><p>A fine-grained token limited to this private repo with Contents: read/write + Metadata: read is enough.</p></div>
+        <div class="card"><h3>Scoped update token</h3><p>A fine-grained token limited to this private repo with Contents: read + Metadata: read is all the VM needs. Publishing is done separately with a short-lived setup token.</p></div>
       </div>
     </div>
   </section>
