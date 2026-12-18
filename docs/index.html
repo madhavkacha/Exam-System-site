@@ -1,0 +1,357 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Offline Exam System — LAN-first examinations</title>
+<meta name="description" content="A self-contained examination platform for labs and classrooms: admin, faculty and student consoles, paper sets, live monitoring and exam-safe updates on one local VM.">
+<link rel="icon" href="assets/brand-mark.svg" type="image/svg+xml">
+<style>
+  :root{
+    --ink:#0B1B2B; --ink-2:#253041; --muted:#5B6B7C; --line:#DCE5EC;
+    --surface:#FFFFFF; --surface-2:#F5F8FA; --teal:#0F766E; --teal-d:#0B5D56;
+    --mint:#2DD4BF; --amber:#F59E0B; --shadow:0 18px 50px rgba(11,27,43,.10);
+    --radius:16px; --max:1160px;
+  }
+  html[data-theme="dark"]{
+    --ink:#E8F1F5; --ink-2:#C7D6DF; --muted:#9BAEBB; --line:#284152;
+    --surface:#102434; --surface-2:#0C1B28; --teal:#5EEAD4; --teal-d:#99F6E4;
+    --mint:#2DD4BF; --amber:#FBBF24; --shadow:0 18px 50px rgba(0,0,0,.35);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0; background:var(--surface); color:var(--ink);
+    font:16px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:var(--teal); text-decoration:none}
+  a:hover{text-decoration:underline}
+  img{max-width:100%; display:block}
+  code,pre{font-family:ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace}
+  .wrap{max-width:var(--max); margin:0 auto; padding:0 22px}
+  .eyebrow{font-size:12px; font-weight:800; letter-spacing:.14em; text-transform:uppercase; color:var(--teal)}
+  .muted{color:var(--muted)}
+
+  header.nav{position:sticky; top:0; z-index:20; background:color-mix(in srgb,var(--surface) 92%,transparent);
+    backdrop-filter:blur(12px); border-bottom:1px solid var(--line)}
+  .nav-inner{display:flex; align-items:center; gap:22px; min-height:66px; flex-wrap:wrap}
+  .brand{display:flex; align-items:center; gap:10px; font-weight:800; color:var(--ink); letter-spacing:-.01em}
+  .brand img{width:34px; height:34px; border-radius:9px}
+  .brand small{display:block; font-size:10px; font-weight:700; letter-spacing:.16em; color:var(--muted); text-transform:uppercase}
+  nav.links{display:flex; gap:18px; flex-wrap:wrap; margin-left:auto; font-size:14px; font-weight:600}
+  nav.links a{color:var(--muted)}
+  nav.links a:hover{color:var(--teal); text-decoration:none}
+  .icon-btn{border:1px solid var(--line); background:var(--surface-2); color:var(--ink);
+    border-radius:10px; padding:7px 10px; cursor:pointer; font-size:13px; font-weight:700}
+  .icon-btn:hover{border-color:var(--teal)}
+
+  .hero{padding:62px 0 30px; background:
+      radial-gradient(900px 420px at 85% -10%,rgba(45,212,191,.16),transparent 70%),
+      radial-gradient(700px 400px at 5% 10%,rgba(99,102,241,.10),transparent 70%),var(--surface-2);
+    border-bottom:1px solid var(--line)}
+  .hero-grid{display:grid; grid-template-columns:1.05fr .95fr; gap:44px; align-items:center}
+  .hero h1{font-size:clamp(34px,5vw,56px); line-height:1.08; letter-spacing:-.035em; margin:12px 0 18px}
+  .hero h1 span{color:var(--teal)}
+  .hero p.lead{font-size:18px; color:var(--muted); max-width:600px; margin:0 0 26px}
+  .cta{display:flex; gap:12px; flex-wrap:wrap}
+  .btn{display:inline-flex; align-items:center; gap:8px; border-radius:11px; padding:12px 18px;
+    font-weight:700; font-size:14px; border:1px solid transparent}
+  .btn-primary{background:var(--teal); color:#fff}
+  html[data-theme="dark"] .btn-primary{color:#06231F}
+  .btn-primary:hover{background:var(--teal-d); text-decoration:none}
+  .btn-ghost{border-color:var(--line); background:var(--surface); color:var(--ink)}
+  .btn-ghost:hover{border-color:var(--teal); text-decoration:none}
+  .hero-card{background:var(--surface); border:1px solid var(--line); border-radius:20px;
+    padding:16px; box-shadow:var(--shadow)}
+  .hero-card img{width:100%; border-radius:10px}
+  .hero-chip{display:inline-flex; align-items:center; gap:8px; margin-top:12px; font-size:12px;
+    font-weight:700; color:var(--muted)}
+  .dot{width:8px; height:8px; border-radius:50%; background:var(--mint); box-shadow:0 0 0 4px rgba(45,212,191,.18)}
+
+  .stats{display:grid; grid-template-columns:repeat(4,1fr); gap:14px; padding:28px 0 8px}
+  .stat{background:var(--surface); border:1px solid var(--line); border-radius:14px; padding:18px 20px}
+  .stat b{display:block; font-size:26px; letter-spacing:-.03em; color:var(--ink)}
+  .stat span{font-size:12px; color:var(--muted); font-weight:600}
+
+  section{padding:64px 0}
+  section.alt{background:var(--surface-2); border-top:1px solid var(--line); border-bottom:1px solid var(--line)}
+  h2{font-size:clamp(26px,3.4vw,38px); letter-spacing:-.03em; margin:8px 0 12px}
+  .section-head{max-width:720px; margin-bottom:34px}
+  .section-head p{color:var(--muted); margin:0}
+
+  .cards{display:grid; grid-template-columns:repeat(3,1fr); gap:18px}
+  .card{background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:24px}
+  .card .ico{width:42px; height:42px; border-radius:11px; background:rgba(15,118,110,.10);
+    display:grid; place-items:center; color:var(--teal); margin-bottom:14px}
+  .card h3{margin:0 0 8px; font-size:17px}
+  .card p{margin:0; color:var(--muted); font-size:14px}
+
+  .shots{display:grid; grid-template-columns:repeat(3,1fr); gap:18px}
+  .shot{background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); overflow:hidden}
+  .shot img{width:100%; height:auto; border-bottom:1px solid var(--line)}
+  .shot figcaption{padding:14px 16px; font-size:13px; color:var(--muted)}
+  .shot figcaption b{display:block; color:var(--ink); font-size:14px; margin-bottom:2px}
+
+  .arch{display:grid; grid-template-columns:1.4fr .6fr; gap:30px; align-items:center}
+  .arch img{background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:14px}
+  .arch ul{list-style:none; padding:0; margin:0}
+  .arch li{padding:12px 0 12px 26px; border-bottom:1px solid var(--line); position:relative; color:var(--muted); font-size:14px}
+  .arch li:before{content:""; position:absolute; left:2px; top:20px; width:8px; height:8px;
+    border-radius:50%; background:var(--teal)}
+  .arch li b{color:var(--ink)}
+
+  .timeline{display:grid; grid-template-columns:1fr 1fr; gap:18px}
+  .release{background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:24px}
+  .release.current{border-color:var(--teal); box-shadow:0 0 0 3px rgba(15,118,110,.08)}
+  .release header{display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:6px}
+  .tag{font:700 12px ui-monospace,Consolas,monospace; padding:4px 9px; border-radius:999px;
+    background:rgba(15,118,110,.10); color:var(--teal)}
+  .tag.old{background:var(--surface-2); color:var(--muted)}
+  .release h3{margin:0; font-size:18px}
+  .release ul{margin:12px 0 0; padding-left:20px; color:var(--muted); font-size:14px}
+  .release li{margin-bottom:8px}
+
+  .install-grid{display:grid; grid-template-columns:1fr 1fr; gap:28px; align-items:start}
+  pre{background:#0B1B2B; color:#D8F3EE; border-radius:14px; padding:20px; overflow:auto; font-size:13.5px; line-height:1.7; margin:0}
+  pre .c{color:#7D98A8}
+  .code-head{display:flex; justify-content:space-between; align-items:center; margin-bottom:10px}
+  .copy{border:1px solid var(--line); background:var(--surface); border-radius:8px; padding:5px 10px;
+    font-size:12px; font-weight:700; cursor:pointer; color:var(--ink)}
+  .callout{border-left:4px solid var(--amber); background:var(--surface); border-radius:0 12px 12px 0;
+    padding:16px 18px; margin-top:20px; font-size:14px; color:var(--muted)}
+  .callout b{color:var(--ink)}
+  .steps{counter-reset:s; list-style:none; padding:0; margin:0}
+  .steps li{counter-increment:s; position:relative; padding:0 0 18px 42px; color:var(--muted); font-size:14px}
+  .steps li:before{content:counter(s); position:absolute; left:0; top:-2px; width:28px; height:28px;
+    border-radius:50%; background:var(--teal); color:#fff; display:grid; place-items:center; font-weight:800; font-size:13px}
+  html[data-theme="dark"] .steps li:before{color:#06231F}
+  .steps b{color:var(--ink); display:block}
+
+  .secure{display:grid; grid-template-columns:repeat(3,1fr); gap:18px}
+  .secure .card{border-top:3px solid var(--teal)}
+  footer{background:var(--ink); color:#B9CBD5; padding:38px 0; font-size:13px}
+  html[data-theme="dark"] footer{background:#06131C}
+  .foot{display:flex; justify-content:space-between; gap:20px; flex-wrap:wrap; align-items:center}
+  .foot a{color:var(--mint)}
+  @media (max-width:900px){
+    .hero-grid,.arch,.install-grid,.timeline{grid-template-columns:1fr}
+    .cards,.shots,.secure{grid-template-columns:1fr 1fr}
+    .stats{grid-template-columns:1fr 1fr}
+  }
+  @media (max-width:600px){
+    .cards,.shots,.secure,.stats{grid-template-columns:1fr}
+    nav.links{width:100%; margin-left:0; gap:12px}
+    section{padding:44px 0}
+  }
+  :focus-visible{outline:3px solid var(--mint); outline-offset:2px}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap nav-inner">
+    <a class="brand" href="#top" aria-label="Offline Exam System home">
+      <img src="assets/brand-mark.svg" alt="">
+      <span>Offline Exam System<small>LAN-first platform</small></span>
+    </a>
+    <nav class="links" aria-label="Sections">
+      <a href="#features">Features</a>
+      <a href="#screenshots">Screenshots</a>
+      <a href="#architecture">Architecture</a>
+      <a href="#releases">Releases</a>
+      <a href="#install">Install</a>
+      <a href="REFERENCE.md">Docs</a>
+    </nav>
+    <button class="icon-btn" id="themeToggle" type="button" aria-label="Toggle dark mode">◐ Theme</button>
+  </div>
+</header>
+
+<main id="top">
+  <div class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <div class="eyebrow">Built for labs &amp; classrooms</div>
+        <h1>Run exams on <span>your network</span>. Not someone else's cloud.</h1>
+        <p class="lead">A complete offline examination platform on a single VM: four consoles, labelled paper sets, live monitoring and updates that automatically wait until the exam is over.</p>
+        <div class="cta">
+          <a class="btn btn-primary" href="#install">Get started →</a>
+          <a class="btn btn-ghost" href="INSTALL_GUIDE.html">Read the guide</a>
+          <a class="btn btn-ghost" href="https://github.com/madhavkacha/Exam-System-site">Site source</a>
+        </div>
+      </div>
+      <div class="hero-card">
+        <img src="assets/banner.svg" alt="Offline Exam System banner">
+        <div class="hero-chip"><span class="dot"></span> v1.1.0 · exam-safe updates · production branch</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="stats">
+      <div class="stat"><b>500</b><span>concurrent students validated</span></div>
+      <div class="stat"><b>4</b><span>consoles: admin, faculty, examiner, student</span></div>
+      <div class="stat"><b>2–4</b><span>labelled paper sets per subject</span></div>
+      <div class="stat"><b>1 VM</b><span>LAN only · no cloud dependency</span></div>
+    </div>
+  </div>
+
+  <section id="features">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="eyebrow">What it does</div>
+        <h2>Everything an offline exam needs</h2>
+        <p>From the first roster upload to the final PDF report — without an internet connection at any point.</p>
+      </div>
+      <div class="cards">
+        <div class="card"><div class="ico">✓</div><h3>Resilient student flow</h3><p>Autosave, timer resync, question palette, marking for review and a declaration on submit. Transient 502/network failures are retried with a short backoff.</p></div>
+        <div class="card"><div class="ico">▤</div><h3>Labelled paper sets</h3><p>Upload SET A/B/C/D from CSV/XLSX, pick any allocation order, and freeze one set per student. Difficulty pools stay separate from schedulable papers.</p></div>
+        <div class="card"><div class="ico">◉</div><h3>Live monitoring</h3><p>Submission rate, autosave health, per-student progress, frozen paper set and flagged events — refreshed automatically on the admin console.</p></div>
+        <div class="card"><div class="ico">◷</div><h3>Scheduling &amp; access</h3><p>Automatic go-live and close, course/semester/division gates, makeup access grants and class login enable/disable around each exam.</p></div>
+        <div class="card"><div class="ico">▧</div><h3>Reports &amp; records</h3><p>PDF scorecards, gradebook and answer-sheet exports, exam-scoped attendance, student history and promotion runs with audit trail.</p></div>
+        <div class="card"><div class="ico">⛨</div><h3>Exam-safe operations</h3><p>Deployments and restarts are deferred while an exam is live or starts within ten minutes. Backups are taken before every self-update.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="screenshots" class="alt">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="eyebrow">A quick look</div>
+        <h2>Designed for the people running the exam</h2>
+        <p>Every screen keeps the next action obvious, even under exam-day pressure.</p>
+      </div>
+      <div class="shots">
+        <figure class="shot"><img src="assets/preview-dashboard.png" alt="Live exam dashboard showing active sessions and deployment guard"><figcaption><b>Live dashboard</b>Real-time progress, health and the deployment guard.</figcaption></figure>
+        <figure class="shot"><img src="assets/preview-about.png" alt="Admin About page and What's New update popup"><figcaption><b>About &amp; updates</b>Installed version, feature history and update controls.</figcaption></figure>
+        <figure class="shot"><img src="assets/preview-student.png" alt="Student exam screen with question palette and autosave"><figcaption><b>Student exam</b>Palette, timer and autosave that survives a brief blip.</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section id="architecture">
+    <div class="wrap arch">
+      <img src="assets/architecture.svg" alt="Architecture diagram: student and staff browsers through Nginx to FastAPI workers, PostgreSQL, background tasks and a Git update pipeline">
+      <div>
+        <div class="eyebrow">Simple by design</div>
+        <h2>One VM, one LAN</h2>
+        <ul>
+          <li><b>Browsers on lab PCs</b> — no installs, no accounts outside your network.</li>
+          <li><b>Nginx</b> — static assets, API passthrough, rate limiting and long timeouts.</li>
+          <li><b>FastAPI + Uvicorn</b> — JWT auth, role permissions, exam flow and reports.</li>
+          <li><b>PostgreSQL + PgBouncer</b> — all exam state, rosters, answers and audit logs.</li>
+          <li><b>Background tasks</b> — scheduler and the exam-safe update poller.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="releases" class="alt">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="eyebrow">Version history</div>
+        <h2>Releases with visible feature lists</h2>
+        <p>Version numbers live in <code>version.json</code>; staff see them in Admin → About and in the post-update popup.</p>
+      </div>
+      <div class="timeline">
+        <article class="release current">
+          <header><span class="tag">v1.1.0</span><span class="muted">2026-12-18</span></header>
+          <h3>Exam-safe updates, automatic retries and version history</h3>
+          <ul>
+            <li>Automatic retry on short server/network blips during an exam.</li>
+            <li>Live-exam deploy guard for every deploy and self-update.</li>
+            <li>Admin → About with installed version, features and branch status.</li>
+            <li>“What's new” popup with Update later / Skip this version.</li>
+            <li>Automatic update from the private <code>production</code> branch.</li>
+          </ul>
+        </article>
+        <article class="release">
+          <header><span class="tag old">v1.0.0</span><span class="muted">2026-12-18</span></header>
+          <h3>Baseline exam system</h3>
+          <ul>
+            <li>Admin, Faculty, Examiner and Student consoles.</li>
+            <li>Offline CSV/XLSX uploads, pools and labelled paper sets.</li>
+            <li>Scheduled exams, division/class gates and makeup access.</li>
+            <li>Autosaving exam flow with timer resync and anomaly logging.</li>
+            <li>PDF/CSV/XLSX reports, backups, roster importer and promotions.</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="install">
+    <div class="wrap install-grid">
+      <div>
+        <div class="eyebrow">Deployment</div>
+        <h2>From zip to live exam</h2>
+        <p class="muted">One script provisions the VM and prints your admin password and login URLs. Existing installations use the same script without a subnet argument.</p>
+        <ol class="steps">
+          <li><b>Copy <code>exam-system.zip</code> to the VM</b>Using SSH/SFTP, for example MobaXterm.</li>
+          <li><b>Unzip and run setup</b>The script installs dependencies, schema, nginx, systemd and the roster.</li>
+          <li><b>Log in and verify</b>Open the admin console on any LAN PC and confirm the printed password works.</li>
+          <li><b>Upload the roster and papers</b>Then schedule an exam — the guard keeps updates away from it.</li>
+        </ol>
+        <div class="callout"><b>Safe by default.</b> If an exam is live or starts within 10 minutes, the updater defers and finishes automatically afterwards. For the full walkthrough, see the <a href="INSTALL_GUIDE.html">printable installation guide</a>.</div>
+      </div>
+      <div>
+        <div class="code-head"><strong style="font-size:13px">Terminal — fresh VM</strong><button class="copy" type="button" data-copy="setupCmd">Copy</button></div>
+        <pre id="setupCmd"><span class="c"># on the Ubuntu VM</span>
+cd ~
+unzip -o exam-system.zip
+cd exam-system
+sudo bash deploy/setup.sh &lt;your-LAN-subnet&gt;   <span class="c"># your subnet</span></pre>
+        <div class="code-head" style="margin-top:18px"><strong style="font-size:13px">Terminal — later update</strong><button class="copy" type="button" data-copy="updateCmd">Copy</button></div>
+        <pre id="updateCmd"><span class="c"># no subnet needed after the first install</span>
+cd ~/exam-system
+sudo bash deploy/setup.sh</pre>
+      </div>
+    </div>
+  </section>
+
+  <section class="alt">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="eyebrow">Security</div>
+        <h2>Private by default</h2>
+        <p>The system is built to stay inside your lab and to keep credentials off the repository.</p>
+      </div>
+      <div class="secure">
+        <div class="card"><h3>No runtime CDNs</h3><p>All JS, CSS and images are served locally by the VM. No analytics, no external fonts, no AI services.</p></div>
+        <div class="card"><h3>Secrets on the server</h3><p>DB credentials, JWT secret and the optional Git token live only in a root-owned environment file on the VM, outside the web root.</p></div>
+        <div class="card"><h3>Scoped update token</h3><p>A fine-grained token limited to this private repo with Contents: read/write + Metadata: read is enough.</p></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <div><strong style="color:#fff">Offline Exam System</strong> · v1.1.0 · built for LAN classrooms and labs.</div>
+    <div><a href="https://github.com/madhavkacha/Exam-System-site">Site source</a> · <a href="INSTALL_GUIDE.md">Install</a> · <a href="REFERENCE.md">Technical reference</a></div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var root=document.documentElement, btn=document.getElementById('themeToggle');
+  try{ if(localStorage.getItem('exam-site-theme')==='dark') root.setAttribute('data-theme','dark'); }catch(e){}
+  btn.addEventListener('click',function(){
+    var dark=root.getAttribute('data-theme')==='dark';
+    root.setAttribute('data-theme',dark?'light':'dark');
+    try{ localStorage.setItem('exam-site-theme',dark?'light':'dark'); }catch(e){}
+  });
+  document.querySelectorAll('.copy').forEach(function(b){
+    b.addEventListener('click',function(){
+      var el=document.getElementById(b.getAttribute('data-copy'));
+      if(!el) return;
+      var text=el.textContent.replace(/\n$/,'');
+      if(navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(text).then(function(){b.textContent='Copied';setTimeout(function(){b.textContent='Copy';},1500);},function(){});
+      }
+    });
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,105 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 400" width="1280" height="400" role="img" aria-label="Offline Exam System">
+  <defs>
+    <linearGradient id="heroBg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#07111F"/>
+      <stop offset="0.55" stop-color="#0B1B2B"/>
+      <stop offset="1" stop-color="#0D3B3F"/>
+    </linearGradient>
+    <radialGradient id="glowA" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#2DD4BF" stop-opacity="0.32"/>
+      <stop offset="1" stop-color="#2DD4BF" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowB" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#6366F1" stop-opacity="0.28"/>
+      <stop offset="1" stop-color="#6366F1" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid" width="36" height="36" patternUnits="userSpaceOnUse">
+      <path d="M36 0 H0 V36" fill="none" stroke="#FFFFFF" stroke-opacity="0.045" stroke-width="1"/>
+    </pattern>
+    <linearGradient id="chipBg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.11"/>
+      <stop offset="1" stop-color="#FFFFFF" stop-opacity="0.05"/>
+    </linearGradient>
+    <linearGradient id="mintLine" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#2DD4BF"/>
+      <stop offset="1" stop-color="#60A5FA"/>
+    </linearGradient>
+    <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="18" stdDeviation="22" flood-color="#000000" flood-opacity="0.38"/>
+    </filter>
+  </defs>
+
+  <rect width="1280" height="400" rx="28" fill="url(#heroBg)"/>
+  <rect width="1280" height="400" rx="28" fill="url(#grid)"/>
+  <circle cx="1040" cy="40" r="290" fill="url(#glowA)"/>
+  <circle cx="250" cy="420" r="260" fill="url(#glowB)"/>
+  <rect x="1" y="1" width="1278" height="398" rx="27" fill="none" stroke="#FFFFFF" stroke-opacity="0.12" stroke-width="2"/>
+
+  <!-- brand mark -->
+  <g transform="translate(66 58)">
+    <rect x="0" y="0" width="84" height="84" rx="22" fill="#0F3A44"/>
+    <rect x="0" y="0" width="84" height="84" rx="22" fill="none" stroke="#FFFFFF" stroke-opacity="0.22" stroke-width="1.5"/>
+    <path d="M42 14 L65 23 V43 C65 58 55 68 42 73 C29 68 19 58 19 43 V23 Z"
+          fill="#FFFFFF" fill-opacity="0.09" stroke="#FFFFFF" stroke-width="2.6" stroke-linejoin="round"/>
+    <path d="M31 43 L39 51 L54 34" fill="none" stroke="#5EEAD4" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+
+  <!-- eyebrow -->
+  <g transform="translate(170 66)">
+    <rect width="238" height="30" rx="15" fill="url(#chipBg)" stroke="#FFFFFF" stroke-opacity="0.16"/>
+    <circle cx="18" cy="15" r="4" fill="#2DD4BF"/>
+    <text x="30" y="19.5" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" font-weight="700" letter-spacing="1.6" fill="#A7F3E6">OFFLINE · EXAM-SAFE</text>
+  </g>
+
+  <text x="66" y="202" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="62" font-weight="800" letter-spacing="-1.8" fill="#FFFFFF">Offline <tspan fill="#5EEAD4">Exam</tspan> System</text>
+  <text x="68" y="244" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="20" font-weight="500" fill="#B7C7DA">Secure, exam-safe assessment infrastructure for isolated campus labs.</text>
+
+  <!-- chips -->
+  <g font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13" font-weight="600">
+    <g transform="translate(66 286)">
+      <rect width="112" height="34" rx="17" fill="url(#chipBg)" stroke="#FFFFFF" stroke-opacity="0.14"/>
+      <text x="56" y="21.5" text-anchor="middle" fill="#E2ECF8">Offline-first</text>
+    </g>
+    <g transform="translate(188 286)">
+      <rect width="176" height="34" rx="17" fill="url(#chipBg)" stroke="#FFFFFF" stroke-opacity="0.14"/>
+      <text x="88" y="21.5" text-anchor="middle" fill="#E2ECF8">FastAPI · PostgreSQL</text>
+    </g>
+    <g transform="translate(374 286)">
+      <rect width="170" height="34" rx="17" fill="url(#chipBg)" stroke="#FFFFFF" stroke-opacity="0.14"/>
+      <text x="85" y="21.5" text-anchor="middle" fill="#E2ECF8">Live-exam guard</text>
+    </g>
+    <g transform="translate(554 286)">
+      <rect width="132" height="34" rx="17" fill="#2DD4BF" fill-opacity="0.98"/>
+      <text x="66" y="21.5" text-anchor="middle" fill="#052E2B">Version 1.1.0</text>
+    </g>
+  </g>
+
+  <!-- status card -->
+  <g transform="translate(872 54)" filter="url(#shadow)">
+    <rect width="344" height="292" rx="22" fill="#0B1626" fill-opacity="0.86" stroke="#FFFFFF" stroke-opacity="0.14"/>
+    <rect x="1" y="1" width="342" height="290" rx="21" fill="none" stroke="#5EEAD4" stroke-opacity="0.16"/>
+    <circle cx="30" cy="32" r="5" fill="#F87171"/>
+    <circle cx="48" cy="32" r="5" fill="#FBBF24"/>
+    <circle cx="66" cy="32" r="5" fill="#34D399"/>
+    <text x="88" y="36.5" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.5" font-weight="700" letter-spacing="0.6" fill="#94A3B8">DEPLOYMENT GUARD</text>
+    <line x1="22" y1="56" x2="322" y2="56" stroke="#FFFFFF" stroke-opacity="0.09"/>
+
+    <rect x="22" y="74" width="300" height="58" rx="13" fill="#F59E0B" fill-opacity="0.12" stroke="#F59E0B" stroke-opacity="0.38"/>
+    <circle cx="46" cy="103" r="10" fill="#F59E0B" fill-opacity="0.22"/>
+    <circle cx="46" cy="103" r="4" fill="#FBBF24"/>
+    <text x="68" y="99" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="14" font-weight="700" fill="#FDE68A">Exam live — update deferred</text>
+    <text x="68" y="118" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11.5" fill="#CBD5E1">DBMS · Semester IV · Division B</text>
+
+    <g font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.5">
+      <text x="24" y="164" fill="#8FA3BC">Active student sessions</text>
+      <text x="320" y="164" text-anchor="end" font-weight="700" fill="#FFFFFF">184</text>
+      <text x="24" y="194" fill="#8FA3BC">Answers autosaved</text>
+      <text x="320" y="194" text-anchor="end" font-weight="700" fill="#FFFFFF">1,942</text>
+      <text x="24" y="224" fill="#8FA3BC">Server version</text>
+      <text x="320" y="224" text-anchor="end" font-weight="700" fill="#5EEAD4">v1.1.0</text>
+    </g>
+    <rect x="24" y="246" width="296" height="23" rx="11.5" fill="#FFFFFF" fill-opacity="0.06"/>
+    <rect x="24" y="246" width="212" height="23" rx="11.5" fill="url(#mintLine)"/>
+    <text x="130" y="261" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#052E2B">auto-resume after exam</text>
+  </g>
+</svg>
