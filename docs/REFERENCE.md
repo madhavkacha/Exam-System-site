@@ -111,11 +111,11 @@ The single source of truth for the system version is the tracked
 
 ```json
 {
-  "version": "1.1.1",
+  "version": "1.1.2",
   "released_at": "2026-12-18",
   "title": "Short release title",
   "releases": [
-    { "version": "1.1.1", "date": "2026-12-18", "title": "...", "features": ["..."] },
+    { "version": "1.1.2", "date": "2026-12-18", "title": "...", "features": ["..."] },
     { "version": "1.0.0", "date": "2026-12-18", "title": "...", "features": ["..."] }
   ]
 }
@@ -218,7 +218,7 @@ be private and the token must have read access to it.
 ### How an update flows
 
 1. Someone pushes a commit to `production` that bumps `version.json`
-   (e.g. `1.1.1` → `1.2.0`).
+   (e.g. `1.1.2` → `1.2.0`).
 2. Every `EXAM_UPDATE_POLL_SECONDS` (default 5 min), the app fetches the
    branch into a local working copy, reads the remote
    `version.json`, and compares semver against the installed version.
@@ -528,15 +528,21 @@ randomization at exam start. Adding a non-blank `difficulty` column turns that
 upload into a **Pool** instead, usable by **Generate random paper sets from a
 pool**.
 
-When one subject needs two to four ready-made versions, use the **Upload paper
+When one subject needs two to four labelled versions, use the **Upload paper
 sets (SET A / B / C / D)** card below: choose 2-4 files in SET A, SET B, SET C,
 SET D order in its multi-file picker and click **Upload paper sets**. Labels
 are assigned automatically in file order, a label can never be reused, a
 family can have at most four sets, and a failed file rolls the whole batch
 back so no half family is left behind. A `difficulty` column in a labelled
 set's CSV is stored per question for the Difficulty column but never turns the
-ready-made set into a pool. Paper sets are **not randomized**: each set is
-served exactly in the question and option sequence given in its CSV. Uploads
+labelled set into a pool. Each student is frozen to one labelled set, and at
+exam start that student's own **question order and option lettering are
+shuffled per student** (seeded from exam + roll number + set/question, within
+each subject tab) and persisted on the session, exactly like a single paper.
+Two students who receive the same SET B therefore see different question and
+option sequences; refresh/resume keeps the persisted layout, scoring always
+translates back to the real option labels, and the individual PDF report
+replays the student's own question and option order. Uploads
 start with the sequential default (1st student gets SET A, 2nd SET B, 3rd
 SET C, 4th SET D, then repeat). A lone labelled set behaves like an ordinary
 paper until its sibling arrives. In **Create exam** the paper chips show
@@ -653,7 +659,11 @@ student report endpoint, **Create Full Backup**, the yearly backup and bulk
 report generation all call, so every PDF in `pdf_reports/` gets the same
 treatment. It also replays the student's own persisted `question_order` and
 `option_shuffle`, so the question sequence and the option lettering in the PDF
-are exactly what that student saw on screen.
+are exactly what that student saw on screen — including for labelled
+SET A/B/C/D papers where several students receive the same set. The submitted
+**View Responses** review uses the same replay and shows both the selected
+option (in the student's displayed lettering) and the correct answer mapped to
+those displayed labels.
 
 The detail section is a five-column scorecard — **Q# | Question | Student's
 Answer | Correct Answer | Result** — one row per question in the student's own
@@ -709,27 +719,28 @@ level (e.g. 10 low / 10 medium / 10 high) and how many sets to generate (e.g.
 - Randomly selects non-overlapping questions per set, guaranteed zero shared
   questions between Set A and Set B, or against any set generated from this
   same pool in an earlier call (labeling continues correctly, A/B/C/...).
-- Each generated set is an ordinary labelled paper set afterward and uses
-  sequential allocation and CSV/generation question order. It always carries
-  the chosen semester, so it appears in the exam builder as soon as you pick
-  that class.
-  Older sets generated before this scope was stored are backfilled from their
-  pool when `setup.sh` applies `schema.sql`. There's currently no automatic
-  student→set assignment; create separate exams per set and manage who takes
-  which manually if you need multiple sets in the same sitting.
+- Each generated set is an ordinary labelled paper set afterward and uses the
+  same sequential allocation and per-student question/option shuffle at exam
+  start as uploaded labelled sets. It always carries the chosen semester, so
+  it appears in the exam builder as soon as you pick that class. Older sets
+  generated before this scope was stored are backfilled from their pool when
+  `setup.sh` applies `schema.sql`.
 
 ## Per-student question and option randomization
-Every single-paper exam gives each student their own **question order** and
-**option lettering** (a/b/c/d), generated once on their first `/start` call and
-persisted. Labelled paper sets (SET A/B/C/D) are excluded and served exactly in
-their CSV question and option sequence. The persisted layout is reused on
-resume (including from a different PC after a crash), never re-shuffled. This
-happens automatically for every single-paper exam, no configuration needed. Shuffling is
-scoped within each subject tab (never mixes questions across subjects) and
-is purely a display-layer transformation — scoring always translates a
-student's selection back to the real option before comparing against the
-stored correct answer, verified directly against both a fully-correct and a
-fully-wrong submission before shipping this.
+Every exam — a single paper or a labelled SET A/B/C/D paper set — gives each
+student their own **question order** and **option lettering** (A-D), generated
+once on their first `/start` call and persisted on the exam session. Shuffling
+is seeded deterministically from the exam, roll number and set/question, so
+two students receiving the same paper set get different layouts while a
+regenerated layout for the same student stays stable. The persisted layout is
+reused on resume (including from a different PC after a crash), never
+re-shuffled, and replayed by the student PDF report and submitted-response
+review. Shuffling happens automatically for every exam, no configuration
+needed. It is scoped within each subject tab (never mixes questions across
+subjects) and is purely a display-layer transformation — scoring always
+translates a student's selection back to the real option before comparing
+against the stored correct answer, verified directly against both a
+fully-correct and a fully-wrong submission before shipping this.
 
 ## Result export — Google Forms-style answer sheet (CSV / Excel)
 `GET /api/reports/{exam_id}/answer-sheet.csv` and `.../answer-sheet.xlsx`

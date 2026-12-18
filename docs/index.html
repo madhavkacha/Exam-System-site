@@ -181,7 +181,7 @@
       </div>
       <div class="hero-card">
         <img src="assets/banner.svg" alt="Offline Exam System banner">
-        <div class="hero-chip"><span class="dot"></span> v1.1.1 · privacy-hardened docs · production branch</div>
+        <div class="hero-chip"><span class="dot"></span> v1.1.2 · per-student shuffle for all paper sets · production branch</div>
       </div>
     </div>
   </div>
@@ -204,7 +204,7 @@
       </div>
       <div class="cards">
         <div class="card"><div class="ico">✓</div><h3>Resilient student flow</h3><p>Autosave, timer resync, question palette, marking for review and a declaration on submit. Transient 502/network failures are retried with a short backoff.</p></div>
-        <div class="card"><div class="ico">▤</div><h3>Labelled paper sets</h3><p>Upload SET A/B/C/D from CSV/XLSX, pick any allocation order, and freeze one set per student. Difficulty pools stay separate from schedulable papers.</p></div>
+        <div class="card"><div class="ico">▤</div><h3>Labelled paper sets</h3><p>Upload SET A/B/C/D from CSV/XLSX, pick any allocation order, and freeze one set per student. Every student's question order and option lettering are shuffled per student at exam start and replayed in PDF reports. Difficulty pools stay separate from schedulable papers.</p></div>
         <div class="card"><div class="ico">◉</div><h3>Live monitoring</h3><p>Submission rate, autosave health, per-student progress, frozen paper set and flagged events — refreshed automatically on the admin console.</p></div>
         <div class="card"><div class="ico">◷</div><h3>Scheduling &amp; access</h3><p>Automatic go-live and close, course/semester/division gates, makeup access grants and class login enable/disable around each exam.</p></div>
         <div class="card"><div class="ico">▧</div><h3>Reports &amp; records</h3><p>PDF scorecards, gradebook and answer-sheet exports, exam-scoped attendance, student history and promotion runs with audit trail.</p></div>
@@ -254,7 +254,16 @@
       </div>
       <div class="timeline">
         <article class="release current">
-          <header><span class="tag">v1.1.1</span><span class="muted">2026-12-18</span></header>
+          <header><span class="tag">v1.1.2</span><span class="muted">2026-12-18</span></header>
+          <h3>Per-student shuffling for labelled paper sets</h3>
+          <ul>
+            <li>SET A/B/C/D papers now get the same per-student question and option shuffle as single papers.</li>
+            <li>Two students with the same set see different question and option sequences; refresh and resume replay the saved layout.</li>
+            <li>PDF reports and response review show each student's screen order, selected option and correct answer in their displayed labels.</li>
+          </ul>
+        </article>
+        <article class="release">
+          <header><span class="tag old">v1.1.1</span><span class="muted">2026-12-18</span></header>
           <h3>Privacy hardening for the public site</h3>
           <ul>
             <li>Deployment identifiers and example credentials removed from public docs.</li>
@@ -335,7 +344,7 @@ sudo bash deploy/setup.sh</pre>
 
 <footer>
   <div class="wrap foot">
-    <div><strong style="color:#fff">Offline Exam System</strong> · v1.1.1 · built for LAN classrooms and labs.</div>
+    <div><strong style="color:#fff">Offline Exam System</strong> · v1.1.2 · built for LAN classrooms and labs.</div>
     <div><a href="https://github.com/madhavkacha/Exam-System-site">Site source</a></div>
   </div>
 </footer>

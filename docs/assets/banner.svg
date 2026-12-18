@@ -70,7 +70,7 @@
     </g>
     <g transform="translate(554 286)">
       <rect width="132" height="34" rx="17" fill="#2DD4BF" fill-opacity="0.98"/>
-      <text x="66" y="21.5" text-anchor="middle" fill="#052E2B">Version 1.1.0</text>
+      <text x="66" y="21.5" text-anchor="middle" fill="#052E2B">Version 1.1.2</text>
     </g>
   </g>
 
@@ -96,7 +96,7 @@
       <text x="24" y="194" fill="#8FA3BC">Answers autosaved</text>
       <text x="320" y="194" text-anchor="end" font-weight="700" fill="#FFFFFF">1,942</text>
       <text x="24" y="224" fill="#8FA3BC">Server version</text>
-      <text x="320" y="224" text-anchor="end" font-weight="700" fill="#5EEAD4">v1.1.0</text>
+      <text x="320" y="224" text-anchor="end" font-weight="700" fill="#5EEAD4">v1.1.2</text>
     </g>
     <rect x="24" y="246" width="296" height="23" rx="11.5" fill="#FFFFFF" fill-opacity="0.06"/>
     <rect x="24" y="246" width="212" height="23" rx="11.5" fill="url(#mintLine)"/>
