@@ -181,7 +181,7 @@
       </div>
       <div class="hero-card">
         <img src="assets/banner.svg" alt="Offline Exam System banner">
-        <div class="hero-chip"><span class="dot"></span> v1.1.0 · exam-safe updates · production branch</div>
+        <div class="hero-chip"><span class="dot"></span> v1.1.1 · privacy-hardened docs · production branch</div>
       </div>
     </div>
   </div>
@@ -254,7 +254,16 @@
       </div>
       <div class="timeline">
         <article class="release current">
-          <header><span class="tag">v1.1.0</span><span class="muted">2026-12-18</span></header>
+          <header><span class="tag">v1.1.1</span><span class="muted">2026-12-18</span></header>
+          <h3>Privacy hardening for the public site</h3>
+          <ul>
+            <li>Deployment identifiers and example credentials removed from public docs.</li>
+            <li>Update-status messages no longer reveal server file paths.</li>
+            <li>Public site moved to a separate site-only repository; code stays private.</li>
+          </ul>
+        </article>
+        <article class="release">
+          <header><span class="tag old">v1.1.0</span><span class="muted">2026-12-18</span></header>
           <h3>Exam-safe updates, automatic retries and version history</h3>
           <ul>
             <li>Automatic retry on short server/network blips during an exam.</li>
@@ -326,7 +335,7 @@ sudo bash deploy/setup.sh</pre>
 
 <footer>
   <div class="wrap foot">
-    <div><strong style="color:#fff">Offline Exam System</strong> · v1.1.0 · built for LAN classrooms and labs.</div>
+    <div><strong style="color:#fff">Offline Exam System</strong> · v1.1.1 · built for LAN classrooms and labs.</div>
     <div><a href="https://github.com/madhavkacha/Exam-System-site">Site source</a></div>
   </div>
 </footer>

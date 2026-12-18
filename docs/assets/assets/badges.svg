@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 846 28" width="846" height="28" role="img" aria-label="Version 1.1.1, LAN and offline, 500 students validated, FastAPI plus PostgreSQL, branch production">
+  <defs>
+    <style>
+      text { font-family: ui-monospace, SFMono-Regular, Consolas, "Liberation Mono", monospace; font-size: 11px; fill: #FFFFFF; }
+      .label { fill: #253041; }
+    </style>
+  </defs>
+  <g>
+    <rect x="0" y="0" width="146" height="28" rx="5" fill="#253041"/>
+    <path d="M141 0 H146 V28 H141 Z" fill="#0F766E"/>
+    <path d="M0 0 H146 V28 H141 A5 5 0 0 1 136 23 V5 A5 5 0 0 1 141 0 Z" fill="#253041"/>
+    <text x="9" y="18">version</text>
+    <rect x="88" y="0" width="53" height="28" fill="#0F766E"/>
+    <text x="96" y="18">v1.1.1</text>
+  </g>
+  <g transform="translate(152,0)">
+    <path d="M0 0 H164 V28 H5 A5 5 0 0 1 0 23 Z" fill="#253041"/>
+    <rect x="106" y="0" width="58" height="28" fill="#0E7490"/>
+    <text x="9" y="18">deployment</text>
+    <text x="113" y="18">offline</text>
+  </g>
+  <g transform="translate(322,0)">
+    <path d="M0 0 H170 V28 H5 A5 5 0 0 1 0 23 Z" fill="#253041"/>
+    <rect x="104" y="0" width="66" height="28" fill="#4338CA"/>
+    <text x="9" y="18">validated</text>
+    <text x="111" y="18">500 PCs</text>
+  </g>
+  <g transform="translate(498,0)">
+    <path d="M0 0 H200 V28 H5 A5 5 0 0 1 0 23 Z" fill="#253041"/>
+    <rect x="88" y="0" width="112" height="28" fill="#B45309"/>
+    <text x="9" y="18">stack</text>
+    <text x="95" y="18">FastAPI + PG</text>
+  </g>
+  <g transform="translate(704,0)">
+    <path d="M0 0 H142 V28 H5 A5 5 0 0 1 0 23 Z" fill="#253041"/>
+    <rect x="62" y="0" width="80" height="28" fill="#475569"/>
+    <text x="9" y="18">branch</text>
+    <text x="69" y="18">production</text>
+  </g>
+</svg>

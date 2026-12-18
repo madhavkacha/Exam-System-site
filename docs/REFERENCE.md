@@ -111,11 +111,11 @@ The single source of truth for the system version is the tracked
 
 ```json
 {
-  "version": "1.1.0",
+  "version": "1.1.1",
   "released_at": "2026-12-18",
   "title": "Short release title",
   "releases": [
-    { "version": "1.1.0", "date": "2026-12-18", "title": "...", "features": ["..."] },
+    { "version": "1.1.1", "date": "2026-12-18", "title": "...", "features": ["..."] },
     { "version": "1.0.0", "date": "2026-12-18", "title": "...", "features": ["..."] }
   ]
 }
@@ -218,7 +218,7 @@ be private and the token must have read access to it.
 ### How an update flows
 
 1. Someone pushes a commit to `production` that bumps `version.json`
-   (e.g. `1.1.0` → `1.2.0`).
+   (e.g. `1.1.1` → `1.2.0`).
 2. Every `EXAM_UPDATE_POLL_SECONDS` (default 5 min), the app fetches the
    branch into a local working copy, reads the remote
    `version.json`, and compares semver against the installed version.
